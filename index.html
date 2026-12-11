@@ -117,8 +117,8 @@ function chooseAgent(agent){
   $('voiceState').textContent=(agentNames[agent]||'AI AGENT')+' SELECTED';
 }
 document.querySelectorAll('.agent-pick').forEach(b=>b.addEventListener('click',()=>chooseAgent(b.dataset.agent)));
-$('femaleAvatar').addEventListener('click',()=>{chooseAgent('female');location.href='avatars/?person=priya'});
-$('maleAvatar').addEventListener('click',()=>{chooseAgent('male');location.href='avatars/?person=arjun'});
+$('femaleAvatar').addEventListener('click',()=>{chooseAgent('female');location.href='avatars/?person=priya&mode=assistant'});
+$('maleAvatar').addEventListener('click',()=>{chooseAgent('male');location.href='avatars/?person=arjun&mode=assistant'});
 ['femaleAvatar','maleAvatar'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();chooseAgent(id==='femaleAvatar'?'female':'male')}}));
 function selectedFace(){
   return activeAgent==='male'?'maleAvatar':'femaleAvatar';

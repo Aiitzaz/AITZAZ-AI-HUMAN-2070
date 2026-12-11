@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AITZAZ AI · 3D Human Studio</title>
+<meta name="description" content="Choose and animate your AITZAZ AI 3D human companion.">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#080d1d;--stage-a:#101c38;--stage-b:#10182d;--panel:#10172b;--text:#e9f6ff;--muted:#92a3c5;--line:#273653;--chip:#17243e;--accent:#62e7fa;--accent-text:#07101d;--shadow:0 8px 30px #0006;color-scheme:dark}
+body{background:radial-gradient(ellipse at 50% 10%,#15264a,#080d1d 65%);color:var(--text)}
+.topbar{background:#080d1ddd;border-bottom:1px solid #263653}
+.brand{color:#eaf8ff}.logo{color:#66eaff}
+.viewport{background:linear-gradient(145deg,#172849,#0c1428);border:1px solid #304665}
+.panel{background:#10172b;border:1px solid #273653}
+button{background:#17243e;color:#eaf8ff;border-color:#2c4163}
+button:hover,.chip.active{border-color:#68eafa;background:#16405a}
+.presets img{border-radius:10px}
+</style></head>
+<body>
+<header class="topbar"><div class="brand"><span class="logo">✧</span> AITZAZ AI · HUMAN 2070</div><nav class="actions"><a href="../" style="color:var(--text);text-decoration:none">← Back to companions</a></nav></header>
+<main class="layout"><section class="viewport"><canvas id="scene" aria-label="Interactive full-body 3D human avatar. Drag to rotate and scroll to zoom."></canvas>
+<div id="poses" class="poses" role="group" aria-label="Animation poses"></div>
+<div class="view-tools"><button id="spin" title="Auto rotate">⟳</button><button id="closeup" title="Face close-up">☺</button><button id="recenter" title="Full body view">⌖</button></div>
+<p class="hint">Drag to rotate · scroll to zoom · choose a movement below</p>
+<div id="loading" class="loading" hidden><p id="loading-text">Loading 3D human…</p><div class="bar"><div id="loading-bar"></div></div></div></section>
+<aside class="panel"><h2>Choose your young companion</h2><div id="presets" class="presets"></div><h2>Customize avatar</h2><div id="options"></div></aside></main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div><script type="module" src="js/main.js"></script></body></html>

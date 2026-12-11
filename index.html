@@ -80,11 +80,11 @@ main{max-width:1200px;margin:auto;padding:54px 24px 90px}.eyebrow{text-align:cen
   </div>
 </section>
 <section class="glass human-stage" aria-label="Animated digital human avatars">
-  <div class="human-card female active" id="femaleAvatar" role="button" tabindex="0" aria-label="Select Maryam female agent">
+  <div class="human-card female active" id="femaleAvatar" title="Open young female 3D avatar" role="button" tabindex="0" aria-label="Select Maryam female agent">
     <div class="human-head"><img class="portrait-photo" src="https://images.unsplash.com/photo-1702975785351-9f020c9b0409?w=800&auto=format&fit=crop" alt="Maryam AI female portrait" loading="eager"></div>
     <div class="agent-name">MARYAM</div><div class="agent-role">FEMALE COMPANION</div>
   </div>
-  <div class="human-card male" id="maleAvatar" role="button" tabindex="0" aria-label="Select Adam male agent">
+  <div class="human-card male" id="maleAvatar" title="Open young male 3D avatar" role="button" tabindex="0" aria-label="Select Adam male agent">
     <div class="human-head"><img class="portrait-photo" src="https://images.unsplash.com/photo-1652380276455-206eca0e190c?w=800&auto=format&fit=crop&fm=jpg" alt="Adam AI male portrait" loading="eager"></div>
     <div class="agent-name">ADAM</div><div class="agent-role">MALE COMPANION</div>
   </div>
@@ -117,8 +117,8 @@ function chooseAgent(agent){
   $('voiceState').textContent=(agentNames[agent]||'AI AGENT')+' SELECTED';
 }
 document.querySelectorAll('.agent-pick').forEach(b=>b.addEventListener('click',()=>chooseAgent(b.dataset.agent)));
-$('femaleAvatar').addEventListener('click',()=>chooseAgent('female'));
-$('maleAvatar').addEventListener('click',()=>chooseAgent('male'));
+$('femaleAvatar').addEventListener('click',()=>{chooseAgent('female');location.href='avatars/?person=priya'});
+$('maleAvatar').addEventListener('click',()=>{chooseAgent('male');location.href='avatars/?person=arjun'});
 ['femaleAvatar','maleAvatar'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();chooseAgent(id==='femaleAvatar'?'female':'male')}}));
 function selectedFace(){
   return activeAgent==='male'?'maleAvatar':'femaleAvatar';

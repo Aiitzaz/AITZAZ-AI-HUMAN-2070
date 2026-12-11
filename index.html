@@ -24,7 +24,15 @@ main{max-width:1200px;margin:auto;padding:54px 24px 90px}.eyebrow{text-align:cen
 .human-stage{display:flex;align-items:center;justify-content:center;gap:clamp(22px,8vw,90px);max-width:850px;margin:0 auto 14px;padding:24px 16px;min-height:300px;overflow:hidden}
 .human-card{width:210px;display:flex;flex-direction:column;align-items:center;gap:11px;opacity:.58;transform:scale(.94);transition:opacity .3s,transform .3s,filter .3s;cursor:pointer;filter:saturate(.72)}
 .human-card.active{opacity:1;transform:scale(1.04);filter:saturate(1.12);text-shadow:0 0 18px #6ee7f944}
-.human-head{width:158px;height:194px;position:relative;border-radius:48% 48% 44% 44%;background:linear-gradient(105deg,#80513e 0%,#d49b7c 25%,#efc5a5 49%,#c58b6e 72%,#754734 100%);box-shadow:inset -12px -4px 22px #432b3c77,inset 10px 4px 18px #ffe0c277,0 16px 40px #0009;border:1px solid #f2c9a566;isolation:isolate;animation:portrait-float 5.5s ease-in-out infinite}
+
+.human-head{width:190px;height:225px;position:relative;overflow:hidden;border-radius:46% 46% 18% 18%;background:#111a2b;border:1px solid #7ceeff88;box-shadow:0 18px 40px #0009,0 0 28px #32dfff22;animation:portrait-float 5s ease-in-out infinite}
+.human-head .portrait-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center 28%;border-radius:inherit;filter:saturate(1.04) contrast(1.02)}
+.human-head:after{content:"";position:absolute;inset:65% 0 0;background:linear-gradient(transparent,#10172bdc);pointer-events:none}
+.human-head .hair,.human-head .face-shape,.human-head .eye,.human-head .nose,.human-head .lips{display:none!important}
+.human-card.speaking .human-head{animation:portrait-float 1.5s ease-in-out infinite;box-shadow:0 18px 44px #000a,0 0 36px #50e9ff66}
+.human-card.active .human-head{border-color:#70efff;box-shadow:0 18px 44px #000a,0 0 32px #50e9ff44}
+@media(max-width:560px){.human-head{width:132px;height:166px}}
+
 .human-card.male .human-head{background:linear-gradient(105deg,#704531 0%,#b77c5d 26%,#e0ad8c 49%,#b77b5d 73%,#65402f 100%);border-radius:46% 46% 40% 40%}
 .human-head:before{content:"";position:absolute;left:27%;right:27%;top:96%;height:34px;background:linear-gradient(90deg,#9b6955,#e0ad8e,#9b6955);z-index:-1}
 .human-head:after{content:"";position:absolute;left:-24%;right:-24%;top:112%;height:90px;border-radius:55% 55% 0 0;background:linear-gradient(100deg,#15233b,#35496a 48%,#111c32);z-index:-2;box-shadow:0 -8px 25px #6ee7f911}
@@ -72,11 +80,11 @@ main{max-width:1200px;margin:auto;padding:54px 24px 90px}.eyebrow{text-align:cen
 </section>
 <section class="glass human-stage" aria-label="Animated digital human avatars">
   <div class="human-card female active" id="femaleAvatar" role="button" tabindex="0" aria-label="Select Maryam female agent">
-    <div class="human-head"><div class="hair"></div><div class="face-shape"></div><div class="eye left"></div><div class="eye right"></div><div class="nose"></div><div class="lips"></div></div>
+    <div class="human-head"><img class="portrait-photo" src="https://images.unsplash.com/photo-1702975785351-9f020c9b0409?w=800&auto=format&fit=crop" alt="Maryam AI female portrait" loading="eager"></div>
     <div class="agent-name">MARYAM</div><div class="agent-role">FEMALE COMPANION</div>
   </div>
   <div class="human-card male" id="maleAvatar" role="button" tabindex="0" aria-label="Select Adam male agent">
-    <div class="human-head"><div class="hair"></div><div class="face-shape"></div><div class="eye left"></div><div class="eye right"></div><div class="nose"></div><div class="lips"></div></div>
+    <div class="human-head"><img class="portrait-photo" src="https://images.unsplash.com/photo-1652380276455-206eca0e190c?w=800&auto=format&fit=crop&fm=jpg" alt="Adam AI male portrait" loading="eager"></div>
     <div class="agent-name">ADAM</div><div class="agent-role">MALE COMPANION</div>
   </div>
 </section>

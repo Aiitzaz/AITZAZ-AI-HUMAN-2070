@@ -5,6 +5,8 @@ import { Stage } from './scene.js';
 import { FORMATS, exportAvatar } from './export.js';
 
 const STORAGE_KEY = 'avatar-studio:v2';
+const assistantMode = new URLSearchParams(location.search).get('mode') === 'assistant';
+if (assistantMode) document.body.classList.add('assistant-mode');
 const $ = (sel) => document.querySelector(sel);
 
 const stage = new Stage($('#scene'));
@@ -236,6 +238,89 @@ $('#spin').onclick = () => {
 $('#recenter').onclick = () => stage.resetCamera();
 $('#closeup').onclick = () => stage.closeUp();
 
+
+function startAssistant() {
+  if (!assistantMode) return;
+  const male = config.person === 'arjun';
+  const name = male ? 'ADAM' : 'MARYAM';
+  const agent = male ? 'male' : 'female';
+  const status = $('#assistant-status'), log = $('#assistant-log'), input = $('#assistant-input');
+  const form = $('#assistant-form'), mic = $('#assistant-mic');
+  if (!status || !form) return;
+  status.textContent = name + ' · READY TO LISTEN';
+  stage.playMove('Idle', 0);
+  const gestures = ['Idle', 'Wave', 'Confident', 'Shrug', 'Cheer'];
+  setInterval(() => {
+    if (!window.__aitzazListening && !window.speechSynthesis?.speaking) {
+      const choices = gestures.filter((g) => stage.actions[g]);
+      stage.playMove(choices[Math.floor(Math.random() * choices.length)] || 'Idle', 0.8);
+    }
+  }, 8500);
+  function speak(text) {
+    return new Promise((resolve) => {
+      if (!('speechSynthesis' in window)) { resolve(); return; }
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = /[\u0600-\u06FF]/.test(text) ? 'ur-PK' : 'en-US';
+      u.rate = 0.96; u.pitch = male ? 0.92 : 1.08;
+      u.onstart = () => { status.textContent = name + ' · SPEAKING'; if (stage.actions.Talk) stage.playMove('Talk', 0.35); };
+      u.onend = () => { status.textContent = name + ' · READY TO LISTEN'; stage.playMove('Idle', 0.45); resolve(); };
+      u.onerror = () => { status.textContent = name + ' · READY'; stage.playMove('Idle', 0.4); resolve(); };
+      speechSynthesis.speak(u);
+    });
+  }
+  const history = [];
+  async function ask(text) {
+    const clean = text.trim();
+    if (!clean) return;
+    log.textContent = name + ' is listening…';
+    status.textContent = name + ' · THINKING';
+    const t = clean.toLowerCase();
+    if ((t.includes('lock') || t.includes('band')) && (t.includes('chromebook') || t.includes('laptop') || t.includes('screen'))) {
+      const answer = 'Main website se Chromebook ko system level par lock nahi kar sakta. Aap Search key aur L ek saath dabayein. ChromeOS ka secure lock shortcut yehi hai.';
+      log.textContent = answer; await speak(answer); return;
+    }
+    const destinations = [
+      ['youtube', 'https://www.youtube.com/'], ['google', 'https://www.google.com/'], ['gmail', 'https://mail.google.com/']
+    ];
+    const target = destinations.find(([word]) => t.includes(word) && (t.includes('kholo') || t.includes('open') || t.includes('chalao')));
+    if (target) { status.textContent = 'OPENING ' + target[0].toUpperCase(); location.assign(target[1]); return; }
+    if (t.includes('chrome kholo') || t.includes('browser kholo')) {
+      const answer = 'Chrome pehle se khula hua hai. Aap bata dein kaunsi website kholni hai.';
+      log.textContent = answer; await speak(answer); return;
+    }
+    history.push({ role: 'user', content: clean });
+    while (history.length > 10) history.shift();
+    try {
+      const response = await fetch('https://aitzaz-ai-human-2070.aitzazji91.workers.dev/api/chat', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: history, agent })
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'AI service unavailable');
+      const answer = data.response || 'Mujhe jawab nahi mil saka.';
+      history.push({ role: 'assistant', content: answer });
+      log.textContent = answer; await speak(answer);
+    } catch (e) {
+      const answer = 'AI connection error: ' + e.message;
+      log.textContent = answer; status.textContent = name + ' · CONNECTION ERROR'; await speak(answer);
+    }
+  }
+  form.addEventListener('submit', (e) => { e.preventDefault(); const v = input.value; input.value = ''; ask(v); });
+  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (Recognition) {
+    const recognition = new Recognition();
+    recognition.lang = 'en-US'; recognition.interimResults = false; recognition.continuous = false;
+    recognition.onstart = () => { window.__aitzazListening = true; mic.classList.add('listening'); status.textContent = name + ' · LISTENING'; };
+    recognition.onend = () => { window.__aitzazListening = false; mic.classList.remove('listening'); if (!speechSynthesis.speaking) status.textContent = name + ' · READY TO LISTEN'; };
+    recognition.onerror = (e) => { log.textContent = 'Microphone error: ' + e.error + '. Mic permission check karein.'; };
+    recognition.onresult = (e) => ask(e.results[0][0].transcript);
+    mic.addEventListener('click', () => { try { recognition.start(); } catch { recognition.stop(); } });
+  } else {
+    mic.disabled = true; status.textContent = name + ' · TYPE TO CHAT';
+  }
+}
+
 renderPresets();
 render();
-showCharacter();
+showCharacter().then(() => startAssistant());

@@ -1,8 +1,21 @@
 const MODEL = "@cf/zai-org/glm-4.7-flash";
 const ALLOWED_ORIGIN = "https://aiitzaz.github.io";
 
+// GitHub Pages may serve this project from its account host or a configured
+// project host. Only HTTPS GitHub Pages origins are accepted.
+function isAllowedOrigin(origin) {
+  try {
+    const parsed = new URL(origin);
+    return parsed.protocol === "https:" &&
+      (parsed.hostname === "aiitzaz.github.io" ||
+       parsed.hostname === "aitzaz.github.io");
+  } catch {
+    return false;
+  }
+}
+
 function cors(origin) {
-  const allowed = origin === ALLOWED_ORIGIN ? origin : ALLOWED_ORIGIN;
+  const allowed = isAllowedOrigin(origin) ? origin : ALLOWED_ORIGIN;
   return {
     "Access-Control-Allow-Origin": allowed,
     "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
@@ -32,7 +45,7 @@ export default {
       return json({ ok: true, service: "AITZAZ AI HUMAN 2070", model: MODEL }, 200, origin);
     }
 
-    if (origin !== ALLOWED_ORIGIN) {
+    if (!isAllowedOrigin(origin)) {
       return json({ error: "Origin not allowed" }, 403, origin);
     }
 

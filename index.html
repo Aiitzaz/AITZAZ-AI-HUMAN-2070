@@ -103,6 +103,17 @@ body.companion-mode .agent-name{bottom:calc(14vh + 55px)!important}
 body.companion-mode .agent-role{bottom:calc(14vh + 35px)!important}
 @media(max-width:650px){body.companion-mode .human-head{width:min(30vh,220px)!important;height:min(30vh,220px)!important}}
 
+
+/* Real 3D companion stage */
+#avatar3D{display:none}
+#avatar3D canvas{display:block;width:100%!important;height:100%!important;outline:none}
+body.companion-mode .human-stage{display:block!important}
+body.companion-mode .human-stage .human-card{display:none!important}
+body.companion-mode #avatar3D{display:block;position:absolute;inset:0;width:min(620px,92vw);height:min(78vh,820px);margin:auto;z-index:4}
+body.companion-mode #avatar3D canvas{background:transparent!important}
+body.companion-mode .human-stage:after{content:"";position:absolute;left:50%;bottom:7vh;transform:translateX(-50%);width:min(430px,70vw);height:52px;border-radius:50%;background:radial-gradient(ellipse,#4eeaff33,transparent 70%);pointer-events:none}
+@media(max-width:650px){body.companion-mode #avatar3D{width:100vw;height:70vh;top:0;bottom:auto}}
+
 </style>
 
 <!-- AITZAZ AI HUMAN 2070 multi-agent avatar studio -->
@@ -135,6 +146,7 @@ body.companion-mode .agent-role{bottom:calc(14vh + 35px)!important}
     <div class="human-head" aria-hidden="true"><span class="holo-orb">✧</span></div>
     <div class="agent-name">ADAM</div><div class="agent-role">MALE COMPANION</div>
   </div>
+  <div id="avatar3D" aria-label="Interactive 3D companion"></div>
 </section>
 <section class="console">
 <div class="glass voice-card"><h2>Talk to your companion</h2><p class="hint">Use your microphone and speak. Your browser may ask for microphone permission.</p><button class="mic" id="mic" aria-label="Start voice input">🎙</button><div class="tiny" id="voiceState">VOICE INTERFACE STANDBY</div><p class="hint" id="heard" style="min-height:18px;margin:10px 0 0">Your voice will appear here.</p></div>
@@ -166,7 +178,7 @@ function chooseAgent(agent){
 document.querySelectorAll('.agent-pick').forEach(b=>b.addEventListener('click',()=>chooseAgent(b.dataset.agent)));
 $('femaleAvatar').addEventListener('click',()=>openCompanion('female'));
 $('maleAvatar').addEventListener('click',()=>openCompanion('male'));
-function openCompanion(agent){chooseAgent(agent);document.body.classList.add('companion-mode');messages.scrollTop=messages.scrollHeight;if(rec){voiceAuto=true;$('voiceState').textContent='MICROPHONE PERMISSION · PLEASE ALLOW';try{rec.lang='en-US';rec.start()}catch(e){$('voiceState').textContent='TAP THE MIC TO START VOICE'}}}
+function openCompanion(agent){chooseAgent(agent);document.body.classList.add('companion-mode');window.loadHumanAvatar?.(agent);messages.scrollTop=messages.scrollHeight;if(rec){voiceAuto=true;$('voiceState').textContent='MICROPHONE PERMISSION · PLEASE ALLOW';try{rec.lang='en-US';rec.start()}catch(e){$('voiceState').textContent='TAP THE MIC TO START VOICE'}}}
 $('companionBack').addEventListener('click',()=>{document.body.classList.remove('companion-mode');voiceAuto=false;if(active)rec?.stop();window.speechSynthesis?.cancel();});
 ['femaleAvatar','maleAvatar'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCompanion(id==='femaleAvatar'?'female':'male')}}));
 function selectedFace(){
@@ -195,12 +207,62 @@ function add(text,who,save=true){const el=document.createElement('div');el.class
 if(history.length){messages.innerHTML='';history.forEach(m=>add(m.text,m.who,false))}
 function detectLanguage(text){if(/[ऀ-ॿ]/.test(text))return 'hi-IN';if(/[؀-ۿ]/.test(text))return 'ur-PK';if(/\b(kya|kaise|hain|hai|mujhe|ap|aap|mera|meri|karna|karo|chahiye|theek|salam|acha|haan|nahi)\b/i.test(text))return 'ur-PK';return 'en-US'}
 function reply(text){const t=text.toLowerCase();const lang=detectLanguage(text);if(/^(hi|hello|hey|salam|assalam|aoa)\b/.test(t))return lang==='ur-PK'?'Wa alaikum assalam! Main AITZAZ AI HUMAN 2070 interface hoon. Aaj hum kya kaam shuru karein?':'Hello! I’m AITZAZ AI HUMAN 2070. What would you like to build today?';if(/your name|who are you|tum kon|aap kon|ap kon/.test(t))return 'Main AITZAZ AI HUMAN 2070 hoon — aapka digital companion interface.';if(/help|what can you do|kia kar sak|kya kar sak|madad/.test(t))return 'Main abhi chat preview, browser voice aur is device par chat history save kar sakta hoon. Live AI reasoning, web research aur computer actions abhi connect nahi hue.';if(/urdu|roman/.test(t))return 'Ji bilkul! Aap Roman Urdu mein baat karein. Main isi zubaan mein jawab dene ki koshish karunga.';if(/time|date|waqt|tareekh/.test(t))return 'Aapke device ke mutabiq: '+new Date().toLocaleString();if(/remember|yaad|history/.test(t))return 'Is browser mein aapki recent chat history save hoti hai. Yeh private local preview hai; abhi cloud memory connect nahi hai.';if(lang==='ur-PK')return 'Ji, main ne aapka message samajhne ki koshish ki: “'+text+'”. Yeh abhi local demo mode hai, real AI model abhi connect nahi hua. Aap apna agla sawal pooch sakte hain.';return 'I received: “'+text+'”. This interface is currently in local demo mode; its live AI model is not connected yet.'}
-function speak(text,lang){fallbackSpeak(text,lang)}
+async function speak(text,lang){
+  if(document.body.classList.contains('companion-mode') && window.speakWithHumanAvatar){
+    try{await window.speakWithHumanAvatar(text);return}catch(error){console.warn('3D voice fallback:',error)}
+  }
+  fallbackSpeak(text,lang);
+}
 function fallbackSpeak(text,lang){if(!('speechSynthesis'in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang||'en-US';u.rate=0.96;u.pitch=activeAgent==='female'?1.08:0.92;const voices=window.speechSynthesis.getVoices();const genderPattern=activeAgent==='female'?/female|zira|samantha|susan|karen|aria|jenny|natasha|google uk english female/i:/male|david|mark|daniel|alex|guy|george/i;const preferred=voices.find(v=>genderPattern.test(v.name)&&(/en|ur|hi/i.test(v.lang)));if(preferred)u.voice=preferred;u.onstart=()=>{if(active&&rec)rec.stop();core.classList.add('speaking');animateFace(true);$('voiceState').textContent=(agentNames[activeAgent]||'AI AGENT')+' SPEAKING'};u.onend=()=>{core.classList.remove('speaking');animateFace(false);$('voiceState').textContent='VOICE INTERFACE READY';if(voiceAuto&&document.body.classList.contains('companion-mode'))setTimeout(()=>{try{rec.start()}catch(e){}},500)};u.onerror=()=>{animateFace(false);$('voiceState').textContent='VOICE PLAYBACK ERROR'};window.speechSynthesis.speak(u)}
 const AI_API_URL='https://aitzaz-ai-human-2070.aitzazji91.workers.dev/api/chat'; // Cloudflare Workers AI backend.
 async function send(text){if(!text.trim())return;add(text,'user');$('prompt').value='';const lang=detectLanguage(text);if(AI_API_URL){$('voiceState').textContent='AI THINKING · CONNECTED';try{const recent=history.filter(m=>m.who==='user'||m.who==='ai').slice(-16).map(m=>({role:m.who==='ai'?'assistant':'user',content:m.text}));const response=await fetch(AI_API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:recent,agent:activeAgent})});const data=await response.json();if(!response.ok)throw new Error(data.error||'AI service error');add(data.response,'ai');speak(data.response,lang)}catch(error){add('AI connection error: '+error.message,'ai')}finally{$('voiceState').textContent='AI CONNECTION READY'}}else{const answer=reply(text);setTimeout(()=>{add(answer,'ai');speak(answer,lang)},220)}}
 $('form').addEventListener('submit',e=>{e.preventDefault();send($('prompt').value)});
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,active=false,voiceAuto=false;
 if(SR){rec=new SR();rec.lang='en-US';rec.interimResults=false;rec.continuous=false;rec.onstart=()=>{active=true;voiceAuto=true;$('mic').classList.add('active');core.classList.add('listening');$('voiceState').textContent='LISTENING · SPEAK NOW'};rec.onresult=e=>{const text=e.results[0][0].transcript;$('heard').textContent=text;rec.lang=detectLanguage(text);send(text)};rec.onerror=e=>{$('voiceState').textContent='VOICE ERROR · '+e.error};rec.onend=()=>{active=false;$('mic').classList.remove('active');core.classList.remove('listening');if(voiceAuto&&document.body.classList.contains('companion-mode')&&!window.speechSynthesis?.speaking&&$('voiceState').textContent.startsWith('LISTENING')){setTimeout(()=>{try{rec.start()}catch(e){}},650)}else if($('voiceState').textContent.startsWith('LISTENING'))$('voiceState').textContent='VOICE INTERFACE STANDBY'};$('mic').onclick=()=>{if(active){voiceAuto=false;rec.stop()}else{try{rec.lang='en-US';rec.start()}catch(e){$('voiceState').textContent='PLEASE TRY AGAIN'}}}}else{$('mic').disabled=true;$('voiceState').textContent='VOICE INPUT NOT SUPPORTED IN THIS BROWSER'}
+</script>
+
+<script type="module">
+import { AVATARS, TalkingAvatar } from "https://esm.sh/@interviewflowai/talking-avatar@0.3.0?bundle";
+const host=document.getElementById("avatar3D");
+let humanAvatar=null, current="female", loading=false;
+window.loadHumanAvatar=async function(agent){
+  const next=agent==="male"?"male":"female";
+  if(loading)return;
+  loading=true;
+  try{
+    if(!humanAvatar){
+      humanAvatar=new TalkingAvatar({
+        container:host,
+        avatarUrl:next==="male"?AVATARS.male:AVATARS.female,
+        onError:error=>console.error("Avatar load:",error)
+      });
+      await humanAvatar.ready;
+    }else if(current!==next){
+      await humanAvatar.setAvatar(next==="male"?AVATARS.male:AVATARS.female);
+    }
+    current=next;
+    humanAvatar.setStatus("listening");
+    window.humanAvatarReady=true;
+  }catch(error){
+    console.error("3D avatar could not load:",error);
+    document.getElementById("voiceState").textContent="3D AVATAR LOAD ERROR · CHECK INTERNET";
+    throw error;
+  }finally{loading=false}
+};
+window.speakWithHumanAvatar=async function(text){
+  if(!humanAvatar)await window.loadHumanAvatar(current);
+  const response=await fetch("https://aitzaz-ai-human-2070.aitzazji91.workers.dev/api/tts",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({text,agent:current})
+  });
+  if(!response.ok){
+    let detail="Speech service unavailable";
+    try{detail=(await response.json()).error||detail}catch{}
+    throw new Error(detail);
+  }
+  const audio=await response.blob();
+  await humanAvatar.speak(audio);
+};
 </script>
 </body></html>

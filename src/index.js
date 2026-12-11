@@ -36,7 +36,7 @@ export default {
       return json({ error: "Not found" }, 404, origin);
     }
 
-    if (origin && origin !== ALLOWED_ORIGIN) {
+    if (origin !== ALLOWED_ORIGIN) {
       return json({ error: "Origin not allowed" }, 403, origin);
     }
 

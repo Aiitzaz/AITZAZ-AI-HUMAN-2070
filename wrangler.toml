@@ -1,0 +1,6 @@
+name = "aitzaz-human-2070-ai"
+main = "src/index.js"
+compatibility_date = "2026-12-11"
+
+[ai]
+binding = "AI"

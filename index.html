@@ -251,18 +251,7 @@ window.loadHumanAvatar=async function(agent){
 };
 window.speakWithHumanAvatar=async function(text){
   if(!humanAvatar)await window.loadHumanAvatar(current);
-  const response=await fetch("https://aitzaz-ai-human-2070.aitzazji91.workers.dev/api/tts",{
-    method:"POST",
-    headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({text,agent:current})
-  });
-  if(!response.ok){
-    let detail="Speech service unavailable";
-    try{detail=(await response.json()).error||detail}catch{}
-    throw new Error(detail);
-  }
-  const audio=await response.blob();
-  await humanAvatar.speak(audio);
+  throw new Error("Synced AI voice is paused until the Cloudflare account billing tier is verified. Using browser voice to avoid unexpected charges.");
 };
 </script>
 </body></html>

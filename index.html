@@ -25,12 +25,13 @@ main{max-width:1200px;margin:auto;padding:54px 24px 90px}.eyebrow{text-align:cen
 .human-card{width:210px;display:flex;flex-direction:column;align-items:center;gap:11px;opacity:.58;transform:scale(.94);transition:opacity .3s,transform .3s,filter .3s;cursor:pointer;filter:saturate(.72)}
 .human-card.active{opacity:1;transform:scale(1.04);filter:saturate(1.12);text-shadow:0 0 18px #6ee7f944}
 
-.human-head{width:clamp(190px,24vw,270px);height:300px;position:relative;overflow:hidden;border-radius:18px;background:radial-gradient(ellipse at 50% 25%,#263d61,#0a1020 78%);border:1px solid #7ceeff66;box-shadow:0 18px 40px #0009,0 0 28px #32dfff22;animation:portrait-float 5s ease-in-out infinite}
-.human-head canvas{display:block;width:100%!important;height:100%!important;outline:none}
-.human-card.speaking .human-head{box-shadow:0 18px 44px #000a,0 0 36px #50e9ff66}
+.human-head{width:clamp(150px,20vw,205px);height:clamp(190px,25vw,250px);position:relative;overflow:hidden;border-radius:46% 46% 18% 18%;background:#111a2b;border:1px solid #7ceeff88;box-shadow:0 18px 40px #0009,0 0 28px #32dfff22;animation:portrait-float 5s ease-in-out infinite}
+.human-head .portrait-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center 28%;border-radius:inherit;filter:saturate(1.04) contrast(1.02)}
+.human-head:after{content:"";position:absolute;inset:65% 0 0;background:linear-gradient(transparent,#10172bdc);pointer-events:none}
+.human-head .hair,.human-head .face-shape,.human-head .eye,.human-head .nose,.human-head .lips{display:none!important}
+.human-card.speaking .human-head{animation:portrait-float 1.5s ease-in-out infinite;box-shadow:0 18px 44px #000a,0 0 36px #50e9ff66}
 .human-card.active .human-head{border-color:#70efff;box-shadow:0 18px 44px #000a,0 0 32px #50e9ff44}
-.avatar-loading{position:absolute;inset:auto 0 12px;text-align:center;font:8px 'DM Mono',monospace;color:#9cecff;letter-spacing:.12em;pointer-events:none}
-@media(max-width:560px){.human-head{width:150px;height:215px}.human-stage{min-height:270px}}
+@media(max-width:560px){.human-head{width:132px;height:166px}.human-stage{min-height:250px}}
 
 .human-card.male .human-head{background:linear-gradient(105deg,#704531 0%,#b77c5d 26%,#e0ad8c 49%,#b77b5d 73%,#65402f 100%);border-radius:46% 46% 40% 40%}
 .human-head:before{content:"";position:absolute;left:27%;right:27%;top:96%;height:34px;background:linear-gradient(90deg,#9b6955,#e0ad8e,#9b6955);z-index:-1}
@@ -57,9 +58,7 @@ main{max-width:1200px;margin:auto;padding:54px 24px 90px}.eyebrow{text-align:cen
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes float{50%{transform:translateY(-10px)}}@keyframes pulse{50%{box-shadow:0 0 0 12px #6ee7f911,0 0 38px #6ee7f977}}@keyframes glow{to{box-shadow:0 0 75px #9d8cff99,0 0 160px #6ee7f966}}
 @media(max-width:700px){.nav{display:none}.top{height:64px}.stage{min-height:340px;margin-top:25px}.core{width:185px;height:185px}.face{font-size:64px}.console{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}main{padding:42px 16px 65px}.hero-title{font-size:45px}.orbit{width:82vw}}@media(max-width:390px){.grid{grid-template-columns:1fr}}
 </style>
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js","three/examples/jsm/":"https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/","@interviewflowai/talking-avatar":"https://cdn.jsdelivr.net/npm/@interviewflowai/talking-avatar@0.3.0/dist/index.js"}}
-</script>
+
 <!-- AITZAZ AI HUMAN 2070 multi-agent avatar studio -->
 </head>
 <body>
@@ -82,11 +81,11 @@ main{max-width:1200px;margin:auto;padding:54px 24px 90px}.eyebrow{text-align:cen
 </section>
 <section class="glass human-stage" aria-label="Animated digital human avatars">
   <div class="human-card female active" id="femaleAvatar" role="button" tabindex="0" aria-label="Select Maryam female agent">
-    <div class="human-head" id="maryam3d" aria-label="Maryam 3D talking avatar"><div class="avatar-loading">LOADING 3D HUMAN…</div></div>
+    <div class="human-head"><img class="portrait-photo" src="https://images.unsplash.com/photo-1702975785351-9f020c9b0409?w=800&auto=format&fit=crop" alt="Maryam AI female portrait" loading="eager"></div>
     <div class="agent-name">MARYAM</div><div class="agent-role">FEMALE COMPANION</div>
   </div>
   <div class="human-card male" id="maleAvatar" role="button" tabindex="0" aria-label="Select Adam male agent">
-    <div class="human-head" id="adam3d" aria-label="Adam 3D talking avatar"><div class="avatar-loading">LOADING 3D HUMAN…</div></div>
+    <div class="human-head"><img class="portrait-photo" src="https://images.unsplash.com/photo-1652380276455-206eca0e190c?w=800&auto=format&fit=crop&fm=jpg" alt="Adam AI male portrait" loading="eager"></div>
     <div class="agent-name">ADAM</div><div class="agent-role">MALE COMPANION</div>
   </div>
 </section>
@@ -147,7 +146,7 @@ function add(text,who,save=true){const el=document.createElement('div');el.class
 if(history.length){messages.innerHTML='';history.forEach(m=>add(m.text,m.who,false))}
 function detectLanguage(text){if(/[ऀ-ॿ]/.test(text))return 'hi-IN';if(/[؀-ۿ]/.test(text))return 'ur-PK';if(/\b(kya|kaise|hain|hai|mujhe|ap|aap|mera|meri|karna|karo|chahiye|theek|salam|acha|haan|nahi)\b/i.test(text))return 'ur-PK';return 'en-US'}
 function reply(text){const t=text.toLowerCase();const lang=detectLanguage(text);if(/^(hi|hello|hey|salam|assalam|aoa)\b/.test(t))return lang==='ur-PK'?'Wa alaikum assalam! Main AITZAZ AI HUMAN 2070 interface hoon. Aaj hum kya kaam shuru karein?':'Hello! I’m AITZAZ AI HUMAN 2070. What would you like to build today?';if(/your name|who are you|tum kon|aap kon|ap kon/.test(t))return 'Main AITZAZ AI HUMAN 2070 hoon — aapka digital companion interface.';if(/help|what can you do|kia kar sak|kya kar sak|madad/.test(t))return 'Main abhi chat preview, browser voice aur is device par chat history save kar sakta hoon. Live AI reasoning, web research aur computer actions abhi connect nahi hue.';if(/urdu|roman/.test(t))return 'Ji bilkul! Aap Roman Urdu mein baat karein. Main isi zubaan mein jawab dene ki koshish karunga.';if(/time|date|waqt|tareekh/.test(t))return 'Aapke device ke mutabiq: '+new Date().toLocaleString();if(/remember|yaad|history/.test(t))return 'Is browser mein aapki recent chat history save hoti hai. Yeh private local preview hai; abhi cloud memory connect nahi hai.';if(lang==='ur-PK')return 'Ji, main ne aapka message samajhne ki koshish ki: “'+text+'”. Yeh abhi local demo mode hai, real AI model abhi connect nahi hua. Aap apna agla sawal pooch sakte hain.';return 'I received: “'+text+'”. This interface is currently in local demo mode; its live AI model is not connected yet.'}
-function speak(text,lang){if(window.avatarSpeak){window.avatarSpeak(text,activeAgent).then(ok=>{if(ok){core.classList.add('speaking');$('voiceState').textContent=(agentNames[activeAgent]||'AI AGENT')+' 3D SPEAKING';setTimeout(()=>{core.classList.remove('speaking');$('voiceState').textContent='VOICE INTERFACE READY'},Math.max(1800,text.length*62))}else{fallbackSpeak(text,lang)}}).catch(()=>fallbackSpeak(text,lang));return}fallbackSpeak(text,lang)}
+function speak(text,lang){fallbackSpeak(text,lang)}
 function fallbackSpeak(text,lang){if(!('speechSynthesis'in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang||'en-US';u.rate=0.96;u.pitch=activeAgent==='female'?1.08:0.92;const voices=window.speechSynthesis.getVoices();const genderPattern=activeAgent==='female'?/female|zira|samantha|susan|karen|aria|jenny|natasha|google uk english female/i:/male|david|mark|daniel|alex|guy|george/i;const preferred=voices.find(v=>genderPattern.test(v.name)&&(/en|ur|hi/i.test(v.lang)));if(preferred)u.voice=preferred;u.onstart=()=>{core.classList.add('speaking');$('voiceState').textContent=(agentNames[activeAgent]||'AI AGENT')+' SPEAKING'};u.onend=()=>{core.classList.remove('speaking');$('voiceState').textContent='VOICE INTERFACE READY'};u.onerror=()=>{$('voiceState').textContent='VOICE PLAYBACK ERROR'};window.speechSynthesis.speak(u)}
 const AI_API_URL='https://aitzaz-ai-human-2070.aitzazji91.workers.dev/api/chat'; // Cloudflare Workers AI backend.
 async function send(text){if(!text.trim())return;add(text,'user');$('prompt').value='';const lang=detectLanguage(text);if(AI_API_URL){$('voiceState').textContent='AI THINKING · CONNECTED';try{const recent=history.filter(m=>m.who==='user'||m.who==='ai').slice(-16).map(m=>({role:m.who==='ai'?'assistant':'user',content:m.text}));const response=await fetch(AI_API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:recent,agent:activeAgent})});const data=await response.json();if(!response.ok)throw new Error(data.error||'AI service error');add(data.response,'ai');speak(data.response,lang)}catch(error){add('AI connection error: '+error.message,'ai')}finally{$('voiceState').textContent='AI CONNECTION READY'}}else{const answer=reply(text);setTimeout(()=>{add(answer,'ai');speak(answer,lang)},220)}}

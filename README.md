@@ -1,26 +1,26 @@
 # AITZAZ AI — HUMAN 2070
 
-A futuristic, responsive AI companion landing page and browser voice/chat interface.
+## AI backend (Cloudflare Workers AI)
 
-## Current first-build features
-- Immersive sci-fi visual design with animated neural core and responsive layout.
-- Browser speech recognition where supported (Chrome support varies by platform).
-- Browser text-to-speech replies.
-- Local scripted chat preview.
+The secure chat API lives in `src/index.js`. The model runs server-side through a Cloudflare Workers AI binding; no provider API key is placed in the browser.
 
-## Important current limitations
-This is the first frontend preview, **not yet a fully autonomous AI agent**. The chat responses are local demo logic. There is no connected LLM, server-side memory, live web research, authenticated tools, or computer-control backend yet. Browser speech recognition availability and language support depend on the browser and device.
+### Deploy without a paid plan
 
-## Run
-Open `index.html` in a modern browser, or deploy the repository as a static site (for example, Cloudflare Pages or GitHub Pages).
+1. In Cloudflare, open **Workers & Pages** and create a Worker.
+2. Deploy a starter Worker, then open **Edit code** and replace its code with the contents of `src/index.js`.
+3. In the Worker settings, open **Bindings** → **Add** → **Workers AI**.
+4. Set the variable name to exactly `AI`, save, and redeploy.
+5. Test `https://YOUR-WORKER.YOUR-SUBDOMAIN.workers.dev/health`. It should return JSON with `"ok":true`.
+6. Copy the Worker URL. The website frontend will be connected to it in a follow-up configuration commit.
 
-## Next development milestones
-1. Add a secure server-side AI model endpoint (never expose API keys in browser code).
-2. Add streaming chat and language selection for English, Urdu, and Roman Urdu.
-3. Add opt-in persistent memory with user controls.
-4. Add carefully permissioned tools for web research and approved browser workflows.
-5. Add a realistic animated avatar with synchronized speech.
-6. Add authentication, rate limits, privacy controls, and deployment configuration.
+The `wrangler.toml` file also records the binding for CLI deployments.
 
-## Cost
-The static website can be hosted on a suitable free tier. AI model inference, premium voice/avatar services, and automation tools may have usage limits or charges. No paid service is enabled by this repository.
+### Free usage and safeguards
+
+Cloudflare currently documents 10,000 Workers AI Neurons per day on its Workers Free plan. Requests stop when the free allocation or other free limits are reached; do not upgrade to a paid plan unless the owner explicitly approves. See [Cloudflare Workers AI pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/).
+
+The endpoint validates message size and count and only accepts browser requests from the published GitHub Pages origin. CORS is not authentication; do not use this public demo endpoint for private or sensitive conversations. Cloudflare may change model availability or free limits.
+
+### Frontend
+
+The public website remains hosted on GitHub Pages. The chat frontend must be configured with the deployed Worker URL before live AI replies are enabled.

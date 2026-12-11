@@ -15,9 +15,10 @@ function isAllowedOrigin(origin) {
 }
 
 function cors(origin) {
-  const allowed = isAllowedOrigin(origin) ? origin : ALLOWED_ORIGIN;
+  // This is a public chat endpoint with no cookie-based authentication.
+  // Wildcard CORS avoids GitHub Pages hostname spelling/alias mismatches.
   return {
-    "Access-Control-Allow-Origin": allowed,
+    "Access-Control-Allow-Origin": "*",
     "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
     "Access-Control-Max-Age": "86400",
@@ -43,10 +44,6 @@ export default {
 
     if (url.pathname === "/health" && request.method === "GET") {
       return json({ ok: true, service: "AITZAZ AI HUMAN 2070", model: MODEL }, 200, origin);
-    }
-
-    if (!isAllowedOrigin(origin)) {
-      return json({ error: "Origin not allowed" }, 403, origin);
     }
 
     if (url.pathname === "/api/tts" && request.method === "POST") {

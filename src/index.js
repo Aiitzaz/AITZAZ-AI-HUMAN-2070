@@ -32,12 +32,49 @@ export default {
       return json({ ok: true, service: "AITZAZ AI HUMAN 2070", model: MODEL }, 200, origin);
     }
 
-    if (url.pathname !== "/api/chat" || request.method !== "POST") {
-      return json({ error: "Not found" }, 404, origin);
-    }
-
     if (origin !== ALLOWED_ORIGIN) {
       return json({ error: "Origin not allowed" }, 403, origin);
+    }
+
+    if (url.pathname === "/api/tts" && request.method === "POST") {
+      if (!env.AI) {
+        return json({ error: "AI binding is missing." }, 503, origin);
+      }
+      let ttsBody;
+      try {
+        ttsBody = await request.json();
+      } catch {
+        return json({ error: "Please send valid JSON." }, 400, origin);
+      }
+      if (typeof ttsBody.text !== "string" || !ttsBody.text.trim() || ttsBody.text.length > 1800) {
+        return json({ error: "Speech text must be between 1 and 1800 characters." }, 400, origin);
+      }
+      const speaker = ttsBody.agent === "male" ? "orpheus" : "athena";
+      try {
+        const audio = await env.AI.run("@cf/deepgram/aura-1", {
+          text: ttsBody.text.trim(),
+          speaker,
+          encoding: "mp3"
+        }, { returnRawResponse: true });
+        if (!(audio instanceof Response) || !audio.ok) {
+          return json({ error: "Speech service is temporarily unavailable or its free daily allowance is exhausted." }, 502, origin);
+        }
+        return new Response(audio.body, {
+          status: 200,
+          headers: {
+            ...cors(origin),
+            "Content-Type": "audio/mpeg",
+            "Cache-Control": "no-store",
+            "X-Content-Type-Options": "nosniff"
+          }
+        });
+      } catch {
+        return json({ error: "Speech generation failed. The free daily AI allowance may be exhausted." }, 502, origin);
+      }
+    }
+
+    if (url.pathname !== "/api/chat" || request.method !== "POST") {
+      return json({ error: "Not found" }, 404, origin);
     }
 
     if (!env.AI) {

@@ -11,6 +11,11 @@ const stage = new Stage($('#scene'));
 let config = loadInitial();
 
 function loadInitial() {
+  const requestedPerson = new URLSearchParams(location.search).get('person');
+  if (requestedPerson === 'priya' || requestedPerson === 'arjun') {
+    const selected = PEOPLE.find((p) => p.id === requestedPerson);
+    return sanitize({ ...DEFAULT, person: requestedPerson, outfit: selected.outfits[0] });
+  }
   const hash = new URLSearchParams(location.hash.slice(1)).get('a');
   if (hash) {
     try {

@@ -85,6 +85,24 @@ body.companion-mode .human-card.speaking .human-head{animation:companion-speak .
 @keyframes companion-speak{from{transform:translateY(0) scale(1)}to{transform:translateY(-2px) scale(1.012)}}
 @media(max-width:650px){body.companion-mode .human-head{height:66vh;max-width:92vw}body.companion-mode .console{grid-template-columns:72px 1fr;bottom:8px;width:calc(100vw - 16px)}body.companion-mode .voice-card{padding:8px}body.companion-mode .chat-card{height:190px;padding:9px}body.companion-mode .messages{max-height:105px}body.companion-mode .agent-name{bottom:calc(20vh + 185px)}body.companion-mode .agent-role{bottom:calc(20vh + 165px)}}
 
+
+/* Clean companion-first interface: no stock portraits or seeded demo chat */
+body:not(.companion-mode) .console,body:not(.companion-mode) .notice{display:none!important}
+body:not(.companion-mode) .human-stage{min-height:330px}
+.human-head{width:clamp(150px,18vw,190px)!important;height:clamp(150px,18vw,190px)!important;aspect-ratio:1!important;border-radius:50%!important;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,#395b91 0%,#172b52 42%,#091326 72%)!important;border:1px solid #74efff99!important;box-shadow:0 0 28px #50e9ff33,inset 0 0 34px #70bfff22!important;overflow:visible!important}
+.human-head:before{content:"";position:absolute;inset:-12px;border:1px solid #68eaff66;border-radius:50%;animation:orb-rotate 9s linear infinite}
+.human-head:after{content:"";position:absolute;inset:16%;border:1px dashed #83eaff55;border-radius:50%;background:radial-gradient(circle,#7ceeff18,transparent 65%)}
+.holo-orb{position:relative;z-index:2;color:#c7faff;font-size:62px;text-shadow:0 0 24px #6eeaff;animation:orb-pulse 2.8s ease-in-out infinite}
+.human-card.male .human-head{background:radial-gradient(circle at 50% 42%,#66518f 0%,#29264f 44%,#0a1228 74%)!important}
+.human-card.speaking .holo-orb{animation:orb-pulse .42s ease-in-out infinite}
+@keyframes orb-pulse{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.14);opacity:1}}
+@keyframes orb-rotate{to{transform:rotate(360deg)}}
+body.companion-mode .human-head{width:min(38vh,310px)!important;height:min(38vh,310px)!important;aspect-ratio:1!important;border-radius:50%!important;position:relative!important;top:0!important}
+body.companion-mode .holo-orb{font-size:clamp(70px,12vw,120px)}
+body.companion-mode .agent-name{bottom:calc(14vh + 55px)!important}
+body.companion-mode .agent-role{bottom:calc(14vh + 35px)!important}
+@media(max-width:650px){body.companion-mode .human-head{width:min(30vh,220px)!important;height:min(30vh,220px)!important}}
+
 </style>
 
 <!-- AITZAZ AI HUMAN 2070 multi-agent avatar studio -->
@@ -110,17 +128,17 @@ body.companion-mode .human-card.speaking .human-head{animation:companion-speak .
 </section>
 <section class="glass human-stage" aria-label="Animated digital human avatars">
   <div class="human-card female active" id="femaleAvatar" title="Open young female 3D avatar" role="button" tabindex="0" aria-label="Select Maryam female agent">
-    <div class="human-head"><img class="portrait-photo" src="https://images.unsplash.com/photo-1702975785351-9f020c9b0409?w=800&auto=format&fit=crop" alt="Maryam AI female portrait" loading="eager"></div>
+    <div class="human-head" aria-hidden="true"><span class="holo-orb">✧</span></div>
     <div class="agent-name">MARYAM</div><div class="agent-role">FEMALE COMPANION</div>
   </div>
   <div class="human-card male" id="maleAvatar" title="Open young male 3D avatar" role="button" tabindex="0" aria-label="Select Adam male agent">
-    <div class="human-head"><img class="portrait-photo" src="https://images.unsplash.com/photo-1652380276455-206eca0e190c?w=800&auto=format&fit=crop&fm=jpg" alt="Adam AI male portrait" loading="eager"></div>
+    <div class="human-head" aria-hidden="true"><span class="holo-orb">✧</span></div>
     <div class="agent-name">ADAM</div><div class="agent-role">MALE COMPANION</div>
   </div>
 </section>
 <section class="console">
 <div class="glass voice-card"><h2>Talk to your companion</h2><p class="hint">Use your microphone and speak. Your browser may ask for microphone permission.</p><button class="mic" id="mic" aria-label="Start voice input">🎙</button><div class="tiny" id="voiceState">VOICE INTERFACE STANDBY</div><p class="hint" id="heard" style="min-height:18px;margin:10px 0 0">Your voice will appear here.</p></div>
-<div class="glass chat-card"><div class="chat-head"><h2>NEURAL LINK · CHAT</h2><span class="tiny" id="activeAgentLabel">MARYAM · LIVE AI</span></div><div class="messages" id="messages" aria-live="polite"><div class="msg ai">Hello. I’m your Aitzaz AI interface. What would you like to explore today?</div></div><form class="send" id="form"><input id="prompt" autocomplete="off" placeholder="Write a message…" aria-label="Message"><button type="submit">SEND ↗</button></form></div>
+<div class="glass chat-card"><div class="chat-head"><h2>NEURAL LINK · CHAT</h2><span class="tiny" id="activeAgentLabel">MARYAM · LIVE AI</span></div><div class="messages" id="messages" aria-live="polite"></div><form class="send" id="form"><input id="prompt" autocomplete="off" placeholder="Write a message…" aria-label="Message"><button type="submit">SEND ↗</button></form></div>
 </section>
 <p class="notice">Live AI responses are connected through a secure Cloudflare Worker. Browser voice uses your device; persistent cloud memory, web research, and computer actions are not connected yet.</p>
 <section class="capabilities" id="capabilities"><div class="section-kicker">BUILT FOR POSSIBILITY</div><h2 class="section-title">One interface. Many horizons.</h2><div class="grid">
@@ -169,7 +187,7 @@ function naturalBlink(){
 }
 setInterval(naturalBlink,3100);
 
-const HISTORY_KEY='aitzaz-human-2070-chat-v1';
+const HISTORY_KEY='aitzaz-human-2070-chat-v2';
 let history=[];
 try{history=JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]')}catch(e){history=[]}
 function persist(){try{localStorage.setItem(HISTORY_KEY,JSON.stringify(history.slice(-80)))}catch(e){}}

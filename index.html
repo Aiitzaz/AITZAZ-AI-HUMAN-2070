@@ -21,25 +21,31 @@ main{max-width:1200px;margin:auto;padding:54px 24px 90px}.eyebrow{text-align:cen
 .agent-picks{display:flex;gap:8px;flex-wrap:wrap}
 .agent-pick{border:1px solid var(--line);background:#101832;color:#cbd6f5;border-radius:10px;padding:9px 12px;font-size:10px;cursor:pointer}
 .agent-pick.active{border-color:#6ee7f9aa;background:#173b50;color:#e9fcff;box-shadow:0 0 18px #6ee7f922}
-.human-stage{display:flex;align-items:center;justify-content:center;gap:20px;max-width:850px;margin:0 auto 14px;padding:16px;min-height:230px}
-.human-card{width:160px;display:flex;flex-direction:column;align-items:center;gap:9px;opacity:.58;transform:scale(.91);transition:.25s;cursor:pointer}
-.human-card.active{opacity:1;transform:scale(1.04)}
-.human-head{width:112px;height:140px;position:relative;border-radius:48% 48% 44% 44%;background:linear-gradient(110deg,#9a644b,#e2b69b 42%,#ad765c);box-shadow:inset -9px -3px 18px #432b3c88,inset 8px 4px 14px #ffe0c288,0 12px 35px #0008;overflow:hidden;border:2px solid #d6b59b55}
-.human-card.female .human-head{background:linear-gradient(110deg,#5c3b35,#d8a58c 43%,#875647);border-radius:48% 48% 45% 45%}
-.hair{position:absolute;z-index:3;left:-4%;top:-9%;width:108%;height:45%;border-radius:48% 48% 35% 35%;background:linear-gradient(110deg,#17131b,#44302e 55%,#17131b);box-shadow:0 8px 8px #24161a88}
-.female .hair{height:65%;border-radius:48% 48% 20% 20%;background:linear-gradient(100deg,#17131c,#51332f 55%,#17131c)}
-.face-shape{position:absolute;inset:25% 12% 8%;border-radius:45% 45% 48% 48%;background:linear-gradient(100deg,#b77f65,#edc4a7 50%,#b77e65)}
-.eye{position:absolute;top:35%;width:17%;height:5px;border-radius:50%;background:#201b20;box-shadow:0 1px 0 #fff6;transform-origin:center;z-index:4}
-.eye.left{left:25%}.eye.right{right:25%}
-.nose{position:absolute;z-index:4;left:48%;top:39%;height:25%;width:5px;border-right:1px solid #885b50;border-bottom:2px solid #885b50;border-radius:50%}
-.lips{position:absolute;z-index:4;left:39%;top:72%;width:23%;height:5px;border-radius:50%;background:#773d45;box-shadow:0 1px 2px #fff5}
-.human-card.speaking .lips{animation:talk-mouth .18s ease-in-out infinite alternate}
-.human-card.blink .eye{animation:blink .16s ease-in-out}
-.agent-name{font-size:11px;font-weight:800;letter-spacing:.08em}
-.agent-role{font:8px 'DM Mono',monospace;color:var(--muted);letter-spacing:.1em}
-@keyframes blink{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.08)}}
+.human-stage{display:flex;align-items:center;justify-content:center;gap:clamp(22px,8vw,90px);max-width:850px;margin:0 auto 14px;padding:24px 16px;min-height:300px;overflow:hidden}
+.human-card{width:210px;display:flex;flex-direction:column;align-items:center;gap:11px;opacity:.58;transform:scale(.94);transition:opacity .3s,transform .3s,filter .3s;cursor:pointer;filter:saturate(.72)}
+.human-card.active{opacity:1;transform:scale(1.04);filter:saturate(1.12);text-shadow:0 0 18px #6ee7f944}
+.human-head{width:158px;height:194px;position:relative;border-radius:48% 48% 44% 44%;background:linear-gradient(105deg,#80513e 0%,#d49b7c 25%,#efc5a5 49%,#c58b6e 72%,#754734 100%);box-shadow:inset -12px -4px 22px #432b3c77,inset 10px 4px 18px #ffe0c277,0 16px 40px #0009;border:1px solid #f2c9a566;isolation:isolate;animation:portrait-float 5.5s ease-in-out infinite}
+.human-card.male .human-head{background:linear-gradient(105deg,#704531 0%,#b77c5d 26%,#e0ad8c 49%,#b77b5d 73%,#65402f 100%);border-radius:46% 46% 40% 40%}
+.human-head:before{content:"";position:absolute;left:27%;right:27%;top:96%;height:34px;background:linear-gradient(90deg,#9b6955,#e0ad8e,#9b6955);z-index:-1}
+.human-head:after{content:"";position:absolute;left:-24%;right:-24%;top:112%;height:90px;border-radius:55% 55% 0 0;background:linear-gradient(100deg,#15233b,#35496a 48%,#111c32);z-index:-2;box-shadow:0 -8px 25px #6ee7f911}
+.hair{position:absolute;z-index:3;left:-3%;top:-7%;width:106%;height:39%;border-radius:48% 48% 32% 32%;background:linear-gradient(100deg,#100e13,#392824 48%,#171016);box-shadow:0 10px 12px #24161a88}
+.female .hair{height:49%;border-radius:49% 49% 22% 22%;background:linear-gradient(100deg,#120f17,#50342e 48%,#171019);box-shadow:0 10px 15px #24161a99, -13px 48px 0 -4px #21151b,13px 48px 0 -4px #21151b}
+.face-shape{position:absolute;z-index:2;inset:23% 12% 7%;border-radius:44% 44% 48% 48%;background:linear-gradient(100deg,#ad755d 0%,#e7b99a 34%,#f2c9aa 52%,#dba98b 74%,#a56d58 100%);box-shadow:inset 0 -10px 15px #87533e33}
+.male .face-shape{background:linear-gradient(100deg,#98664e 0%,#d5a181 36%,#e5b391 53%,#c58c6b 76%,#895a44 100%)}
+.eye{position:absolute;top:43%;width:18%;height:7px;border-radius:50% 50% 45% 45%;background:linear-gradient(#21181b,#08090d);box-shadow:0 2px 1px #fff6;transform-origin:center;z-index:4}
+.eye.left{left:24%}.eye.right{right:24%}
+.eye:after{content:"";position:absolute;width:4px;height:4px;left:38%;top:1px;border-radius:50%;background:#d6e8ee;box-shadow:0 0 4px #fff}
+.nose{position:absolute;z-index:4;left:48%;top:43%;height:23%;width:7px;border-right:1px solid #925f50;border-bottom:2px solid #925f50;border-radius:50%;filter:drop-shadow(1px 1px 1px #fff4)}
+.lips{position:absolute;z-index:4;left:39%;top:76%;width:23%;height:5px;border-radius:50%;background:linear-gradient(#a34f5b,#55232f);box-shadow:0 1px 3px #fff5}
+.human-card.speaking .lips{animation:talk-mouth .16s ease-in-out infinite alternate}
+.human-card.blink .eye{animation:blink .15s ease-in-out}
+.human-card.active .human-head{box-shadow:inset -12px -4px 22px #432b3c77,inset 10px 4px 18px #ffe0c277,0 0 0 1px #6ee7f977,0 16px 44px #000b,0 0 38px #6ee7f922}
+.agent-name{font-size:12px;font-weight:800;letter-spacing:.1em}
+.agent-role{font:8px 'DM Mono',monospace;color:var(--muted);letter-spacing:.12em}
+@keyframes blink{0%,85%,100%{transform:scaleY(1)}92%{transform:scaleY(.08)}}
 @keyframes talk-mouth{from{height:3px;width:18%;left:41%}to{height:13px;width:20%;left:40%;border-radius:40% 40% 55% 55%}}
-@media(max-width:560px){.human-stage{gap:8px}.human-head{width:88px;height:116px}.human-card{width:125px}.agent-pick{padding:8px}}
+@keyframes portrait-float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(.5deg)}}
+@media(max-width:560px){.human-stage{gap:8px;min-height:250px}.human-head{width:120px;height:150px}.human-card{width:145px}.agent-pick{padding:8px}}
 
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes float{50%{transform:translateY(-10px)}}@keyframes pulse{50%{box-shadow:0 0 0 12px #6ee7f911,0 0 38px #6ee7f977}}@keyframes glow{to{box-shadow:0 0 75px #9d8cff99,0 0 160px #6ee7f966}}
 @media(max-width:700px){.nav{display:none}.top{height:64px}.stage{min-height:340px;margin-top:25px}.core{width:185px;height:185px}.face{font-size:64px}.console{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}main{padding:42px 16px 65px}.hero-title{font-size:45px}.orbit{width:82vw}}@media(max-width:390px){.grid{grid-template-columns:1fr}}
@@ -105,12 +111,24 @@ document.querySelectorAll('.agent-pick').forEach(b=>b.addEventListener('click',(
 $('femaleAvatar').addEventListener('click',()=>chooseAgent('female'));
 $('maleAvatar').addEventListener('click',()=>chooseAgent('male'));
 ['femaleAvatar','maleAvatar'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();chooseAgent(id==='femaleAvatar'?'female':'male')}}));
-function animateFace(speaking){
-  const face=activeAgent==='male'?'maleAvatar':'femaleAvatar';
-  const el=$(face); if(!el)return;
-  el.classList.toggle('speaking',speaking);
-  if(speaking){const blink=()=>{if(!el.classList.contains('speaking'))return;el.classList.add('blink');setTimeout(()=>el.classList.remove('blink'),170);setTimeout(blink,2200+Math.random()*2300)};blink()}
+function selectedFace(){
+  return activeAgent==='male'?'maleAvatar':'femaleAvatar';
 }
+function animateFace(speaking){
+  const el=$(selectedFace()); if(!el)return;
+  document.querySelectorAll('.human-card').forEach(card=>card.classList.remove('speaking'));
+  el.classList.toggle('speaking',speaking);
+}
+function naturalBlink(){
+  const cards=[$('femaleAvatar'),$('maleAvatar')];
+  cards.forEach((el,index)=>{
+    if(!el || el.classList.contains('blink'))return;
+    el.classList.add('blink');
+    setTimeout(()=>el.classList.remove('blink'),160);
+  });
+}
+setInterval(naturalBlink,3100);
+
 const HISTORY_KEY='aitzaz-human-2070-chat-v1';
 let history=[];
 try{history=JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]')}catch(e){history=[]}
@@ -119,7 +137,7 @@ function add(text,who,save=true){const el=document.createElement('div');el.class
 if(history.length){messages.innerHTML='';history.forEach(m=>add(m.text,m.who,false))}
 function detectLanguage(text){if(/[ऀ-ॿ]/.test(text))return 'hi-IN';if(/[؀-ۿ]/.test(text))return 'ur-PK';if(/\b(kya|kaise|hain|hai|mujhe|ap|aap|mera|meri|karna|karo|chahiye|theek|salam|acha|haan|nahi)\b/i.test(text))return 'ur-PK';return 'en-US'}
 function reply(text){const t=text.toLowerCase();const lang=detectLanguage(text);if(/^(hi|hello|hey|salam|assalam|aoa)\b/.test(t))return lang==='ur-PK'?'Wa alaikum assalam! Main AITZAZ AI HUMAN 2070 interface hoon. Aaj hum kya kaam shuru karein?':'Hello! I’m AITZAZ AI HUMAN 2070. What would you like to build today?';if(/your name|who are you|tum kon|aap kon|ap kon/.test(t))return 'Main AITZAZ AI HUMAN 2070 hoon — aapka digital companion interface.';if(/help|what can you do|kia kar sak|kya kar sak|madad/.test(t))return 'Main abhi chat preview, browser voice aur is device par chat history save kar sakta hoon. Live AI reasoning, web research aur computer actions abhi connect nahi hue.';if(/urdu|roman/.test(t))return 'Ji bilkul! Aap Roman Urdu mein baat karein. Main isi zubaan mein jawab dene ki koshish karunga.';if(/time|date|waqt|tareekh/.test(t))return 'Aapke device ke mutabiq: '+new Date().toLocaleString();if(/remember|yaad|history/.test(t))return 'Is browser mein aapki recent chat history save hoti hai. Yeh private local preview hai; abhi cloud memory connect nahi hai.';if(lang==='ur-PK')return 'Ji, main ne aapka message samajhne ki koshish ki: “'+text+'”. Yeh abhi local demo mode hai, real AI model abhi connect nahi hua. Aap apna agla sawal pooch sakte hain.';return 'I received: “'+text+'”. This interface is currently in local demo mode; its live AI model is not connected yet.'}
-function speak(text,lang){if(!('speechSynthesis'in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang||'en-US';u.rate=0.96;u.pitch=activeAgent==='female'?1.08:0.92;const voices=window.speechSynthesis.getVoices();const genderPattern=activeAgent==='female'?/female|zira|samantha|susan|karen|aria|jenny|natasha|google uk english female/i:/male|david|mark|daniel|alex|guy|george/i;const preferred=voices.find(v=>genderPattern.test(v.name)&&(/en|ur|hi/i.test(v.lang)));if(preferred)u.voice=preferred;u.onstart=()=>{core.classList.add('speaking');animateFace(true)};u.onend=()=>{core.classList.remove('speaking');animateFace(false)};u.onerror=()=>animateFace(false);window.speechSynthesis.speak(u)}
+function speak(text,lang){if(!('speechSynthesis'in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang||'en-US';u.rate=0.96;u.pitch=activeAgent==='female'?1.08:0.92;const voices=window.speechSynthesis.getVoices();const genderPattern=activeAgent==='female'?/female|zira|samantha|susan|karen|aria|jenny|natasha|google uk english female/i:/male|david|mark|daniel|alex|guy|george/i;const preferred=voices.find(v=>genderPattern.test(v.name)&&(/en|ur|hi/i.test(v.lang)));if(preferred)u.voice=preferred;u.onstart=()=>{core.classList.add('speaking');animateFace(true);$('voiceState').textContent=(agentNames[activeAgent]||'AI AGENT')+' SPEAKING'};u.onend=()=>{core.classList.remove('speaking');animateFace(false);$('voiceState').textContent='VOICE INTERFACE READY'};u.onerror=()=>{animateFace(false);$('voiceState').textContent='VOICE PLAYBACK ERROR'};window.speechSynthesis.speak(u)}
 const AI_API_URL='https://aitzaz-ai-human-2070.aitzazji91.workers.dev/api/chat'; // Cloudflare Workers AI backend.
 async function send(text){if(!text.trim())return;add(text,'user');$('prompt').value='';const lang=detectLanguage(text);if(AI_API_URL){$('voiceState').textContent='AI THINKING · CONNECTED';try{const recent=history.filter(m=>m.who==='user'||m.who==='ai').slice(-16).map(m=>({role:m.who==='ai'?'assistant':'user',content:m.text}));const response=await fetch(AI_API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:recent,agent:activeAgent})});const data=await response.json();if(!response.ok)throw new Error(data.error||'AI service error');add(data.response,'ai');speak(data.response,lang)}catch(error){add('AI connection error: '+error.message,'ai')}finally{$('voiceState').textContent='AI CONNECTION READY'}}else{const answer=reply(text);setTimeout(()=>{add(answer,'ai');speak(answer,lang)},220)}}
 $('form').addEventListener('submit',e=>{e.preventDefault();send($('prompt').value)});

@@ -135,6 +135,8 @@ body.companion-mode .human-stage:after{content:"";position:absolute;left:50%;bot
     <button class="agent-pick" data-agent="research">RESEARCHER</button>
     <button class="agent-pick" data-agent="script">YOUTUBE SCRIPT</button>
     <button class="agent-pick" data-agent="team">AI TEAM</button>
+    <button class="agent-pick" data-agent="sales">SALES PRO</button>
+    <button class="agent-pick" data-agent="security">CYBERSECURITY</button>
   </div>
 </section>
 <section class="glass human-stage" aria-label="Animated digital human avatars">
@@ -166,7 +168,7 @@ body.companion-mode .human-stage:after{content:"";position:absolute;left:50%;bot
 <script>
 const $=id=>document.getElementById(id), messages=$('messages'), core=$('core');
 let activeAgent='female';
-const agentNames={female:'MARYAM',male:'ADAM',research:'RESEARCHER',script:'YOUTUBE SCRIPT',team:'AI TEAM'};
+const agentNames={female:'MARYAM',male:'ADAM',research:'RESEARCHER',script:'YOUTUBE SCRIPT',team:'AI TEAM',sales:'SALES PRO',security:'CYBERSECURITY'};
 function chooseAgent(agent){
   activeAgent=agent;
   document.querySelectorAll('.agent-pick').forEach(b=>b.classList.toggle('active',b.dataset.agent===agent));
